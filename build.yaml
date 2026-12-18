@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          # Model lồng nhau phải gọi toJson() của nhau khi gửi body.
+          explicit_to_json: true
+          # Trường null bị bỏ khỏi JSON, giống JSON.stringify bỏ `undefined` bên web.
+          # Trường nào cần gửi `null` thật (xoá giá trị) thì đánh @JsonKey(includeIfNull: true).
+          include_if_null: false
